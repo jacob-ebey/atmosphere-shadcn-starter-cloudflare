@@ -24,11 +24,11 @@ export async function atmosphereLogin(
   _: AtmosphereLoginResult | undefined,
   formData: FormData,
 ): Promise<AtmosphereLoginResult> {
-  const c = getContext();
-
-  const resolver = createActorResolver();
-
   try {
+    const c = getContext();
+
+    const resolver = createActorResolver();
+
     const parsed = s.parseSafe(LoginSchema, formData);
     if (!parsed.success) return { success: false, error: "Invalid request." };
     const { handle, returnTo } = parsed.value;
@@ -49,8 +49,23 @@ export async function atmosphereLogin(
   }
 }
 
-export async function logout() {
-  const c = getContext();
-  c.session.unset("auth");
-  redirect("/");
+type LogoutResult =
+  | {
+      success: true;
+    }
+  | {
+      success: false;
+      error: string;
+    };
+
+export async function logout(): Promise<LogoutResult> {
+  try {
+    const c = getContext();
+    c.session.unset("auth");
+    redirect("/");
+    return { success: true };
+  } catch (reason) {
+    console.error(reason);
+    return { success: false, error: "An unknown error occured." };
+  }
 }

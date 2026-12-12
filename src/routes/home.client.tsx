@@ -48,7 +48,7 @@ export function LoginForm() {
 }
 
 export function LogoutForm({ children }: { children?: React.ReactNode }) {
-  const [, action, pending] = useActionState(logout, undefined);
+  const [state, action, pending] = useActionState(logout, undefined);
 
   return (
     <Card className="mx-auto w-full max-w-lg">
@@ -59,7 +59,7 @@ export function LogoutForm({ children }: { children?: React.ReactNode }) {
         <form action={action} className="space-y-4">
           {children}
           <Button type="submit" className="w-full" disabled={pending} focusableWhenDisabled>
-            {pending ? "Logging out..." : "Logout"}
+            {pending ? "Logging out..." : state?.success === true ? "Redirecting..." : "Logout"}
           </Button>
         </form>
       </CardContent>
