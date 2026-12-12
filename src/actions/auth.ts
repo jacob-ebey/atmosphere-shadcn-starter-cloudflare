@@ -9,6 +9,7 @@ import { getContext } from "remix/middleware/async-context";
 
 import { LoginSchema } from "./auth.shared.ts";
 import { createActorResolver } from "#lib/atcute";
+import { Auth } from "remix/middleware/auth";
 
 type AtmosphereLoginResult =
   | {
@@ -61,6 +62,12 @@ type LogoutResult =
 export async function logout(): Promise<LogoutResult> {
   try {
     const c = getContext();
+    const auth = c.get(Auth);
+    const identity = auth?.ok ? auth.identity : null;
+    if (!identity) return { success: false, error: "Not logged in." };
+
+    const stub = env.USER_SESSION.getByName(identity.did);
+    await stub.logout({ url: c.request.url });
     c.session.unset("auth");
     redirect("/");
     return { success: true };

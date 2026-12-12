@@ -102,4 +102,15 @@ export class UserSession extends DurableObject {
       alsoKnownAs: this.#didDocument.alsoKnownAs,
     };
   }
+
+  async logout({ url }: { url: string }) {
+    const session = await this.#getSession(url);
+    if (!session) return;
+
+    await session.signOut().catch(console.error.bind(console));
+
+    this.#session = undefined;
+    this.#sessionId = undefined;
+    this.#didDocument = undefined;
+  }
 }
