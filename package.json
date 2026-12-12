@@ -19,8 +19,7 @@
     "deploy": "jundle && wrangler deploy",
     "dev": "jundle dev --host 127.0.0.1",
     "preview": "wrangler dev --host 127.0.0.1:8787",
-    "atmosphere": "vivarium --no-upstream --data ./.local-atproto --public-url http://127.0.0.1:2580",
-    "local-model": "HF_HUB_OFFLINE=1 mlx_lm.server --model webbrain-one/WebBrain-LingLoop-2-8B-A1.3B-MLX-4bit --trust-remote-code"
+    "atmosphere": "vivarium --no-upstream --data ./.local-atproto --public-url http://127.0.0.1:2580"
   },
   "devDependencies": {
     "@atcute/identity": "3.0.0",
