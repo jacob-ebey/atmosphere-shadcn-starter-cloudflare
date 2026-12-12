@@ -10,37 +10,6 @@ patchedDependencies:
 importers:
 
   .:
-    dependencies:
-      '@shadcn/react':
-        specifier: ^0.3.1
-        version: 0.3.1(@types/react@19.3.3)(react@19.3.1)
-      cmdk:
-        specifier: ^1.1.1
-        version: 1.1.1(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      date-fns:
-        specifier: ^4.4.0
-        version: 4.4.0
-      embla-carousel-react:
-        specifier: ^8.6.0
-        version: 8.6.0(react@19.3.1)
-      input-otp:
-        specifier: ^1.5.0
-        version: 1.5.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      react-day-picker:
-        specifier: ^10.0.2
-        version: 10.0.2(@types/react@19.3.3)(react@19.3.1)
-      react-resizable-panels:
-        specifier: ^4.27.2
-        version: 4.27.2(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      recharts:
-        specifier: 3.8.0
-        version: 3.8.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react-is@19.3.1)(react@19.3.1)(redux@5.0.1)
-      remix:
-        specifier: 3.4.0
-        version: 3.4.0(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)
-      shiki:
-        specifier: ^4.6.1
-        version: 4.6.1
     devDependencies:
       '@atcute/identity':
         specifier: 3.0.0
@@ -72,6 +41,9 @@ importers:
       '@jundle/tailwindcss':
         specifier: 0.0.1-31
         version: 0.0.1-31(jundle@0.0.1-31)
+      '@shadcn/react':
+        specifier: 0.3.1
+        version: 0.3.1(@types/react@19.3.3)(react@19.3.1)
       '@tsconfig/node-ts':
         specifier: 23.6.5
         version: 23.6.5
@@ -96,9 +68,21 @@ importers:
       client-only:
         specifier: 0.0.1
         version: 0.0.1
+      cmdk:
+        specifier: 1.1.1
+        version: 1.1.1(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       cn:
         specifier: 0.5.2
         version: 0.5.2
+      date-fns:
+        specifier: 4.4.0
+        version: 4.4.0
+      embla-carousel-react:
+        specifier: 8.6.0
+        version: 8.6.0(react@19.3.1)
+      input-otp:
+        specifier: 1.5.0
+        version: 1.5.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       jundle:
         specifier: 0.0.1-31
         version: 0.0.1-31
@@ -114,12 +98,24 @@ importers:
       react:
         specifier: 19.3.1
         version: 19.3.1
+      react-day-picker:
+        specifier: 10.0.2
+        version: 10.0.2(@types/react@19.3.3)(react@19.3.1)
       react-dom:
         specifier: 19.3.1
         version: 19.3.1(react@19.3.1)
+      react-resizable-panels:
+        specifier: 4.27.2
+        version: 4.27.2(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react-server-dom-jundle:
         specifier: 0.0.1-31
         version: 0.0.1-31(react-dom@19.3.1(react@19.3.1))(react-server-dom-webpack@19.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(webpack@5.113.0(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.5(@types/node@26.6.11))))(react@19.3.1)
+      recharts:
+        specifier: 3.8.0
+        version: 3.8.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react-is@19.3.1)(react@19.3.1)(redux@5.0.1)
+      remix:
+        specifier: 3.4.0
+        version: 3.4.0(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)
       rsc-html-stream:
         specifier: 0.0.8
         version: 0.0.8
@@ -129,6 +125,9 @@ importers:
       shadcn:
         specifier: 4.24.1
         version: 4.24.1(supports-color@10.2.2)
+      shiki:
+        specifier: 4.6.1
+        version: 4.6.1
       tailwindcss:
         specifier: 4.3.5
         version: 4.3.5
