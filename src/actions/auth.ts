@@ -1,0 +1,56 @@
+"use server";
+
+import { env } from "cloudflare:workers";
+import { isAtprotoDid } from "@atcute/identity";
+import { isHandle } from "@atcute/lexicons/syntax";
+import { redirect } from "@jundle/rsc/actions";
+import * as s from "remix/data-schema";
+import { getContext } from "remix/middleware/async-context";
+
+import { LoginSchema } from "./auth.shared.ts";
+import { createActorResolver } from "#lib/atcute";
+
+type AtmosphereLoginResult =
+  | {
+      success: true;
+    }
+  | {
+      success: false;
+      error: string;
+      handle?: string;
+    };
+
+export async function atmosphereLogin(
+  _: AtmosphereLoginResult | undefined,
+  formData: FormData,
+): Promise<AtmosphereLoginResult> {
+  const c = getContext();
+
+  const resolver = createActorResolver();
+
+  try {
+    const parsed = s.parseSafe(LoginSchema, formData);
+    if (!parsed.success) return { success: false, error: "Invalid request." };
+    const { handle, returnTo } = parsed.value;
+    if (!isHandle(handle)) return { success: false, error: "Invalid handle.", handle };
+
+    const resolved = await resolver.resolve(handle);
+
+    if (!isAtprotoDid(resolved.did)) {
+      return { success: false, error: "Could not resolve a valid did from handle.", handle };
+    }
+
+    const stub = env.USER_SESSION.getByName(resolved.did);
+    redirect(await stub.authorize({ returnTo, url: c.request.url }));
+    return { success: true };
+  } catch (reason) {
+    console.error(reason);
+    return { success: false, error: "An unknown error occured." };
+  }
+}
+
+export async function logout() {
+  const c = getContext();
+  c.session.unset("auth");
+  redirect("/");
+}

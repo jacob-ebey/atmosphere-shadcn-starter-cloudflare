@@ -1,0 +1,19 @@
+allowBuilds:
+  esbuild: false
+  workerd: false
+minimumReleaseAgeExclude:
+  - "@cloudflare/workers-utils@0.63.0"
+  - "@jundle/cloudflare@0.0.1-31"
+  - "@jundle/darwin-arm64@0.0.1-31"
+  - "@jundle/darwin-x64@0.0.1-31"
+  - "@jundle/linux-arm64@0.0.1-31"
+  - "@jundle/linux-x64@0.0.1-31"
+  - "@jundle/rsc@0.0.1-31"
+  - "@jundle/tailwindcss@0.0.1-31"
+  - "@jundle/win32-x64@0.0.1-31"
+  - jundle@0.0.1-31
+  - miniflare@5.20261207.1
+  - react-server-dom-jundle@0.0.1-31
+  - wrangler@4.172.1
+patchedDependencies:
+  "@atcute/oauth-node-client@3.0.0": patches/@atcute__oauth-node-client@3.0.0.patch

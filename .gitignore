@@ -1,0 +1,8 @@
+.env
+.env*
+!.env.example
+.DS_Store
+.local-atproto
+.wrangler
+node_modules
+dist

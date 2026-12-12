@@ -1,0 +1,16 @@
+diff --git a/dist/oauth-client.js b/dist/oauth-client.js
+index 9d32b91473df9b10eda9d12e5ea52a6a2d8172b3..100e21115c6bf2945c4ff6d724f9cc7a2b916ea7 100644
+--- a/dist/oauth-client.js
++++ b/dist/oauth-client.js
+@@ -68,9 +68,11 @@ export class OAuthClient {
+         this.resolver = new OAuthResolver(options.actorResolver, new ProtectedResourceMetadataResolver({
+             cache: protectedResourceMetadataCache,
+             fetch: this.fetch,
++            allowHttp: options.allowHttp ?? false,
+         }), new AuthorizationServerMetadataResolver({
+             cache: authorizationServerMetadataCache,
+             fetch: this.fetch,
++            allowHttp: options.allowHttp ?? false,
+         }));
+         this.serverFactory = new OAuthServerFactory({
+             clientMetadata: this.metadata,

@@ -1,0 +1,23 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "template-react-cloudflare",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-01-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+  "upload_source_maps": true,
+  "durable_objects": {
+    "bindings": [
+      {
+        "class_name": "UserSession",
+        "name": "USER_SESSION",
+      },
+    ],
+  },
+  "exports": {
+    "UserSession": {
+      "type": "durable-object",
+      "storage": "sqlite",
+    },
+  },
+}
