@@ -58,9 +58,16 @@ export function LogoutForm({ children }: { children?: React.ReactNode }) {
       <CardContent>
         <form action={action} className="space-y-4">
           {children}
+
           <Button type="submit" className="w-full" disabled={pending} focusableWhenDisabled>
             {pending ? "Logging out..." : state?.success === true ? "Redirecting..." : "Logout"}
           </Button>
+
+          {state?.success === false && (
+            <Alert variant="destructive" role="alert">
+              <AlertDescription>{state.error}</AlertDescription>
+            </Alert>
+          )}
         </form>
       </CardContent>
     </Card>
